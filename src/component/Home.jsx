@@ -1,47 +1,80 @@
-import { useState } from "react";
+import React, { useState } from "react";
 
 function Home() {
+  // useState to store input value and displayed name
   const [name, setName] = useState("");
-  const [submittedName, setSubmittedName] = useState("");
+  const [displayName, setDisplayName] = useState("");
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setSubmittedName(name);
+  // When button is clicked
+  const handleClick = () => {
+    setDisplayName(name); // show the name below
+    setName(""); // clear the input
   };
 
   return (
-    
-      <div className="w-full max-w-md p-8 bg-white rounded-xl shadow-lg text-center ms-60">
-        <form onSubmit={handleSubmit} className="space-y-6">
-          <div>
-            <label className="block text-gray-700 text-lg font-medium mb-2 text-left">
-              Name
-            </label>
-            <input
-              type="text"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder="Enter your name"
-              className="w-full p-3 text-base border border-gray-40 rounded-md bg-gray-50 shadow-inner focus:outline-none focus:ring-2 focus:ring-blue-500"
-            />
-          </div>
+    <div style={styles.container}>
+      <h1 style={styles.title}>📝 Enter Your Name</h1>
 
-          <button
-            type="submit"
-            className="w-full p-3 bg-blue-600 text-black text-lg font-semibold rounded-md hover:bg-blue-700 transition duration-300"
-          >
-            Show Greeting
-          </button>
-        </form>
+      <input
+        type="text"
+        value={name}
+        onChange={(e) => setName(e.target.value)}
+        placeholder="Type your name..."
+        style={styles.input}
+      />
 
-        {submittedName && (
-          <div className="mt-6 text-xl font-semibold text-gray-800">
-            wellcome , <span className="text-blue-600">{submittedName}</span>!
-          </div>
-        )}
-      </div>
-  
+      <button onClick={handleClick} style={styles.button}>
+        Show Name
+      </button>
+
+      {/* Displayed name */}
+      {displayName && (
+        <div style={styles.result}>
+          <h2>Hello, {displayName}! 👋</h2>
+        </div>
+      )}
+    </div>
   );
 }
+
+// Simple inline styles
+const styles = {
+  container: {
+    height: "100vh",
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "#f0f4f8",
+    fontFamily: "Arial, sans-serif",
+  },
+  title: {
+    fontSize: "24px",
+    marginBottom: "20px",
+    color: "#1a237e",
+  },
+  input: {
+    padding: "10px",
+    width: "250px",
+    borderRadius: "8px",
+    border: "1px solid #ccc",
+    marginBottom: "10px",
+    fontSize: "16px",
+  },
+  button: {
+    padding: "10px 20px",
+    backgroundColor: "#3f51b5",
+    color: "white",
+    border: "none",
+    borderRadius: "8px",
+    cursor: "pointer",
+    fontWeight: "bold",
+  },
+  result: {
+    marginTop: "30px",
+    fontSize: "22px",
+    color: "#2e7d32",
+  },
+};
 
 export default Home;

@@ -1,73 +1,175 @@
 import React, { useState } from "react";
 
-function CourseItem() {
-  const [courses, setCourses] = useState({
-    "Machine Learning": [
-      "Introduction of ML",
-      "Difference between Machine Learning and Deep Learning",
-    ],
-    "React.js": ["Introduction of React.js", "How components work"],
-    Python: ["Introduction of Python", "Using if conditions and operators"],
-    DevOps: ["Introduction of DevOps", "Collaboration in projects with teams"],
-  });
-
-  const [newSubject, setNewSubject] = useState("");
-  const [selectedCourse, setSelectedCourse] = useState("Machine Learning");
-
-  const handleAddSubject = () => {
-    if (!newSubject.trim()) return;
-
-    setCourses((prev) => ({
-      ...prev,
-      [selectedCourse]: [...prev[selectedCourse], newSubject],
-    }));
-
-    setNewSubject("");
-  };
+function CourseItems() {
+  // useState holds list of React course topics
+  const [courses] = useState([
+    {
+      title: "Introduction to React",
+      details: [
+        "What is React and why use it",
+        "Virtual DOM concept",
+        "Setting up a React environment",
+        "Folder structure and project setup",
+        "JSX (JavaScript XML) syntax",
+      ],
+    },
+    {
+      title: "React Components",
+      details: [
+        "Functional vs Class Components",
+        "Props and data passing",
+        "Component composition and reusability",
+        "Rendering lists with .map()",
+        "Conditional rendering",
+      ],
+    },
+    {
+      title: "State and Hooks",
+      details: [
+        "Understanding state",
+        "useState, useEffect, useRef, useContext",
+        "Custom hooks",
+      ],
+    },
+    {
+      title: "React Router",
+      details: [
+        "Setting up react-router-dom",
+        "Routes and navigation",
+        "Dynamic and nested routes",
+        "Protected routes (auth-based)",
+      ],
+    },
+    {
+      title: "State Management",
+      details: [
+        "Context API",
+        "Redux and Redux Toolkit",
+        "Zustand / Recoil",
+      ],
+    },
+    {
+      title: "Forms and Input Handling",
+      details: [
+        "Controlled and uncontrolled components",
+        "Form validation",
+        "React Hook Form / Formik",
+      ],
+    },
+    {
+      title: "API Integration",
+      details: [
+        "Fetching data using fetch or axios",
+        "CRUD operations",
+        "Error handling and loading states",
+      ],
+    },
+    {
+      title: "Styling in React",
+      details: [
+        "CSS Modules",
+        "Tailwind CSS",
+        "Styled Components",
+        "Material UI",
+        "Framer Motion",
+      ],
+    },
+    {
+      title: "Performance Optimization",
+      details: [
+        "React.memo, useMemo, useCallback",
+        "Lazy loading and code splitting",
+        "Virtualization (react-window)",
+      ],
+    },
+    {
+      title: "Testing and Deployment",
+      details: [
+        "Testing with Jest and React Testing Library",
+        "Production build",
+        "Deploying to Vercel or Netlify",
+      ],
+    },
+    {
+      title: "Project & Best Practices",
+      details: [
+        "Folder structure and organization",
+        "Reusable components",
+        "Environment variables (.env)",
+        "Accessibility and error boundaries",
+        "Version control with Git & GitHub",
+      ],
+    },
+  ]);
 
   return (
-    <div className=" ms-60 mt-18 flex justify-center items-center min-h-screen bg-gradient-to-br from-gray-100 to-blue-100">
-      <div className="max-w-4xl w-full bg-white shadow-2xl rounded-2xl p-10">
-        <h3 className="text-3xl font-bold text-blue-700 text-center mb-8">
-          📘 Our Course Options in the Trade of SOD
-        </h3>
+    <div style={styles.container}>
+      <h1 style={styles.title}>⚛️ React Course Items in Software Development</h1>
 
-
-        <div className="flex flex-col md:flex-row gap-4 mb-10 items-center justify-center">
-        
-        </div>
-
-    
-        <div className="grid gap-8 md:grid-cols-2">
-          {Object.entries(courses).map(([course, subjects], index) => (
-            <div
-              key={index}
-              className="border-l-4 pl-4 shadow-md rounded-lg p-4 bg-gray-50 hover:shadow-lg transition"
-              style={{
-                borderColor:
-                  index === 0
-                    ? "#3b82f6" // blue
-                    : index === 1
-                    ? "#22c55e" // green
-                    : index === 2
-                    ? "#eab308" // yellow
-                    : "#ef4444", // red
-              }}
-            >
-              <h4 className="text-xl font-semibold text-gray-800 mb-3">
-                {course}
-              </h4>
-              <ul className="list-disc list-inside text-gray-700 space-y-1">
-                {subjects.map((sub, idx) => (
-                  <li key={idx}>{sub}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
+      <div style={styles.grid}>
+        {courses.map((course, index) => (
+          <div key={index} style={styles.card}>
+            <h2 style={styles.cardTitle}>{course.title}</h2>
+            <ul style={styles.list}>
+              {course.details.map((item, i) => (
+                <li key={i} style={styles.listItem}>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
     </div>
   );
 }
 
-export default CourseItem;
+// Simple inline styling
+const styles = {
+  container: {
+    minHeight: "100vh",
+    backgroundColor: "#f5f7fa",
+    padding: "40px 20px",
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+  },
+  title: {
+    fontSize: "28px",
+    fontWeight: "bold",
+    color: "#1a237e",
+    marginBottom: "30px",
+    textAlign: "center",
+  },
+  grid: {
+    display: "grid",
+    gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
+    gap: "20px",
+    width: "100%",
+    maxWidth: "1100px",
+  },
+  card: {
+    backgroundColor: "white",
+    borderRadius: "10px",
+    boxShadow: "0 4px 8px rgba(0,0,0,0.1)",
+    padding: "20px",
+    transition: "transform 0.2s",
+  },
+  cardTitle: {
+    fontSize: "20px",
+    fontWeight: "bold",
+    marginBottom: "10px",
+    color: "#3f51b5",
+  },
+  list: {
+    listStyleType: "disc",
+    paddingLeft: "20px",
+  },
+  listItem: {
+    marginBottom: "6px",
+    color: "#333",
+    fontSize: "15px",
+  },
+};
+
+export default CourseItems;
